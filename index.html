@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Reparații la Domiciliu Constanța by dani</title>
+<title>Reparații la Domiciliu Constanța by Dani</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 body {
@@ -34,6 +34,7 @@ header p {
   text-decoration: none;
   border-radius: 30px;
   font-weight: bold;
+  display:inline-block;
 }
 
 .section {
@@ -53,6 +54,7 @@ header p {
   padding: 30px;
   border-radius: 15px;
   box-shadow: 0px 10px 20px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
 }
 
 .card h3 {
@@ -78,10 +80,29 @@ footer {
   color: #ff9800;
 }
 
-@media(max-width:600px){
-header h1 {
-font-size:30px;
+input, textarea, select {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
 }
+
+textarea {
+  resize: vertical;
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+@media(max-width:600px){
+  header h1 {
+    font-size:30px;
+  }
+  .why div {
+    flex: 1 1 100%;
+  }
 }
 </style>
 </head>
@@ -99,7 +120,7 @@ font-size:30px;
 
 <div class="card">
 <h3>Instalari de orice software</h3>
-<p>Instalari de Windows, Linux, Apple, etc si  reparații urgente.</p>
+<p>Instalari de Windows, Linux, Apple, etc și reparații urgente.</p>
 </div>
 
 <div class="card">
@@ -108,8 +129,8 @@ font-size:30px;
 </div>
 
 <div class="card">
-<h3>Montaje de calculatoare,servere,etc</h3>
-<p>Reparatii, diagnoza, montari si orice fel de interventii a calculatoarelor</p>
+<h3>Montaje de calculatoare, servere, etc</h3>
+<p>Reparații, diagnoză, montări și orice fel de intervenții la calculatoare.</p>
 </div> 
 
 <div class="card">
@@ -136,8 +157,8 @@ font-size:30px;
 </div>
 
 <div style="flex:1; min-width:250px; font-size:18px; line-height:1.6;">
-Suntem o echipa de profesionisti, cu foarte multa experienta in spate, si efectuam orice reparatie software, montari de calculatoare sau in legutura cu prize,intrerupatoare, panouri electrice, servere ,r outere de ethernet, montari camere supraveghere,etc.
-Multumim pentru intelegere! 
+Suntem o echipă de profesioniști, cu foarte multă experiență în spate, și efectuăm orice reparație software, montări de calculatoare sau intervenții legate de prize, întrerupătoare, panouri electrice, servere, routere, montări camere supraveghere, etc. 
+Mulțumim pentru înțelegere! 
 </div>
 
 </div>
@@ -147,13 +168,62 @@ Multumim pentru intelegere!
 <section class="section">
 <h2>Contact Rapid</h2>
 <p class="phone">📞 0758775959</p>
-<p>📍 Intervenim doar in Constanța</p>
+<p>📍 Intervenim doar în Constanța</p>
 <p>📧 tatudani02@gmail.com</p>
+</section>
+
+<!-- Secțiune Recenzii (doar pentru clienți reali) -->
+<section class="section" id="reviews">
+<h2>Recenzii Clienți</h2>
+
+<div class="reviews-list">
+  <!-- Lista de recenzii va fi populată doar de clienți -->
+</div>
+
+<div class="review-form card" style="margin-top:30px;">
+  <h3>Lasă o recenzie</h3>
+  <form id="reviewForm">
+    <label for="name">Nume:</label><br>
+    <input type="text" id="name" name="name" required style="width:100%; padding:8px; margin:5px 0;"><br>
+    <label for="review">Recenzie:</label><br>
+    <textarea id="review" name="review" required style="width:100%; padding:8px; margin:5px 0;"></textarea><br>
+    <label for="rating">Rating:</label>
+    <select id="rating" name="rating" required>
+      <option value="5">⭐️⭐️⭐️⭐️⭐️</option>
+      <option value="4">⭐️⭐️⭐️⭐️</option>
+      <option value="3">⭐️⭐️⭐️</option>
+      <option value="2">⭐️⭐️</option>
+      <option value="1">⭐️</option>
+    </select><br><br>
+    <button type="submit" class="btn">Trimite recenzia</button>
+  </form>
+</div>
 </section>
 
 <footer>
 <p>© 2026 Reparații la Domiciliu Constanța</p>
 </footer>
+
+<script>
+const form = document.getElementById('reviewForm');
+const reviewsList = document.querySelector('.reviews-list');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('name').value;
+  const review = document.getElementById('review').value;
+  const rating = document.getElementById('rating').value;
+
+  const card = document.createElement('div');
+  card.classList.add('card');
+  card.innerHTML = `<p>${'⭐️'.repeat(rating)}</p><p>"${review}" – ${name}</p>`;
+  
+  reviewsList.appendChild(card);
+
+  form.reset();
+});
+</script>
 
 </body>
 </html>
